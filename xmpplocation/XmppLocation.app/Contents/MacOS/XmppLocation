@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_ROOT="$DIR/.."
+RESOURCES="$APP_ROOT/Resources"
+
+PYTHON="$RESOURCES/.venv/bin/python3"
+LOG="$RESOURCES/app.log"
+
+# Clear old log
+> "$LOG"
+#echo "Launcher started" >> "$LOG" 2>&1
+
+# Run Python and append all stdout/stderr to log, also print to Terminal
+"$PYTHON" "$RESOURCES/script.py" 2>&1 | tee -a "$LOG"
+
